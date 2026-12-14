@@ -1,16 +1,19 @@
 import GridShape from "@/components/shared/grid-shape";
 import { Button } from "@/components/ui/button";
+import { useTranslations } from "@/i18n";
 import { cn } from "@/utils";
 import { Link } from "react-router";
 import type { Error404Props } from "./types";
 
 export default function Error404({
-  title = "ERROR",
-  description = "We can’t seem to find the page you are looking for!",
-  homeLinkText = "Back to Home Page",
+  title,
+  description,
+  homeLinkText,
   homeHref = "/",
   className,
 }: Error404Props) {
+  const t = useTranslations("notFound");
+
   return (
     <div
       className={cn(
@@ -21,7 +24,7 @@ export default function Error404({
       <GridShape />
       <div className="mx-auto w-full max-w-60.5 text-center sm:max-w-118">
         <h1 className="mb-8 text-2xl font-bold text-gray-800 xl:text-[64px] dark:text-white/90">
-          {title}
+          {title ?? t("error")}
         </h1>
 
         <img
@@ -40,7 +43,7 @@ export default function Error404({
         />
 
         <p className="mt-10 mb-6 text-base text-gray-700 sm:text-lg dark:text-gray-400">
-          {description}
+          {description ?? t("message")}
         </p>
 
         <Button
@@ -50,7 +53,7 @@ export default function Error404({
           nativeButton={false}
           render={<Link to={homeHref} />}
         >
-          {homeLinkText}
+          {homeLinkText ?? t("backHome")}
         </Button>
       </div>
 
