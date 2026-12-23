@@ -120,7 +120,7 @@ export default function SignInFormFields() {
           type="submit"
           disabled={isSubmitting}
         >
-          {isSubmitting ? "Signing In..." : "Sign In"}
+          {isSubmitting ? "Signing In..." : "Sign in"}
         </Button>
       </div>
     </form>
