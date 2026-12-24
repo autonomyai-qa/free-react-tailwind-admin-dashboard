@@ -7,7 +7,7 @@ export interface SignInHeaderProps {
 }
 
 export default function SignInHeader({
-  title = "Sign In",
+  title = "Sign in to your account",
   description = "Enter your email and password to sign in!",
   className,
 }: SignInHeaderProps) {
